@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import DashboardStats from "./components/DashboardStats";
 import TicketForm from "./components/TicketForm";
 import TicketList from "./components/TicketList";
 import * as api from "./services/api";
@@ -55,10 +56,7 @@ export default function App() {
   return (
     <main>
       <h1>FixDesk</h1>
-      <p>
-        Total: {all.length}
-        {STATUSES.map((s) => ` | ${s}: ${all.filter((t) => t.status === s).length}`)}
-      </p>
+      <DashboardStats tickets={all} />
       {error && <p role="alert">{error}</p>}
 
       <TicketForm key={editing?._id ?? "new"} ticket={editing} onSave={save} onCancel={() => setEditing(null)} />
