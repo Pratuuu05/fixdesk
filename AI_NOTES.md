@@ -11,3 +11,9 @@ Code0: Query filter, empty update, null body, empty string jaise issues bataye.
 Verification: PowerShell se API test ki. Empty string wala claim galat nikla,
 API title aur description dono reject karti hai.
 Result: Filter validation aur empty update check add kiya (Claude ki help se). Tests pass.
+## Activity 3: Dashboard component
+Prompt: Create a DashboardStats component and use it in App.jsx...
+Code0: Component, CSS aur App.jsx change suggest kiya.
+Verification: Status filter lagake test kiya. Code0 filtered list pass kar raha
+tha, jisse counts galat ho rahe the (Claude ne code review me point kiya).
+Result: tickets={all} kiya; dashboard ab hamesha total counts dikhata hai.
