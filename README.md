@@ -46,7 +46,23 @@ Open http://localhost:5173
 ![Filter](screenshots/filter.png)
 
 ## AI Development Experience
-I used Code0 (CodeZero) for understanding, code review and a component. I also used Claude for step-by-step guidance and much of the initial code. See [AI_NOTES.md](AI_NOTES.md).
+I used Code0 (CodeZero) for the tasks below. I also used Claude for step-by-step guidance and much of the code.
+
+| Task | How Code0 helped | What I verified | Outcome |
+|---|---|---|---|
+| Understanding the POST request flow | Traced it from React form to MongoDB | Checked vite.config.js; the proxy claim was wrong | Understood the flow and corrected the error |
+| Backend code review | Listed edge cases in controller and error handler | Tested the API; the empty-string claim was wrong | Added filter validation and empty-update check (with Claude's help) |
+| Dashboard component | Generated component and CSS | It passed the filtered list, which gives wrong counts (Claude pointed this out) | Passed the full list instead |
+
+Details: [AI_NOTES.md](AI_NOTES.md)
+
+## Testing
+Manual tests:
+- Create and list tickets
+- Empty title and description are rejected
+- Invalid status filter is rejected
+- Empty update is rejected
+- Fresh clone setup (found and fixed a wrong .env.example)
 
 ## Known Limitations
 - No login or user roles
